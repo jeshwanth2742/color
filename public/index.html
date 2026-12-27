@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="Black or white? Pick a side in the race to one million votes. Watch the world decide live.">
+  <title>Color Vote — Black vs White</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="preload" href="./fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/space.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./fighters.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 9v6"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 10v4m4.5-5v9M12 3v4m0 7v7m4.5-14v5M21 9v6M3 3l18 18"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M9.35 9a2.68 2.68 0 1 1 4 2.35C12.22 12 12 12.5 12 13.5M12 17h.01"/></symbol>
+ <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 6 4.7 6.5M18 5h4q0 6-4.7 6.5M12 15v5m-4.5 1h9"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" stroke-width="2.7"/></symbol>
+ <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke-width="2.5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6" stroke-width="3"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></symbol>
+</svg>
+<main id="arena">
+ <h1 class="sr">Color Vote — Black versus White</h1>
+ <div class="field dark" aria-hidden="true"></div>
+ <div class="field light" aria-hidden="true"></div>
+ <div class="grain" aria-hidden="true"></div>
+ <header>
+  <div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="18.5" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M30 4A19 19 0 0 0 12 38Z" fill="currentColor"/></svg><span>COLOR VOTE</span></div>
+  <div id="meter" aria-label="Total votes toward the goal">
+    <span class="live" id="status">LIVE</span>
+    <span class="totals"><strong id="total">0</strong><span class="slash">/</span>1,000,000</span>
+  </div>
+  <nav>
+    <button type="button" id="audio" class="round" aria-pressed="false" aria-label="Sound effects"><svg class="icon"><use href="#mute"/></svg></button>
+    <button type="button" class="share"><svg class="icon"><use href="#share"/></svg>Share</button>
+  </nav>
+ </header>
+ <section class="team black" data-team="black" aria-label="Black">
+  <div class="art" aria-hidden="true"></div>
+  <div class="details">
+   <h2>BLACK</h2>
+   <div class="stats"><strong>0%</strong><i></i><span>0 votes</span></div>
+   <button type="button" class="vote" disabled><span>Vote Black</span><svg class="icon"><use href="#arrow"/></svg></button>
+  </div>
+ </section>
+ <section class="team white" data-team="white" aria-label="White">
+  <div class="art" aria-hidden="true"></div>
+  <div class="details">
+   <h2>WHITE</h2>
+   <div class="stats"><strong>0%</strong><i></i><span>0 votes</span></div>
+   <button type="button" class="vote" disabled><span>Vote White</span><svg class="icon"><use href="#arrow"/></svg></button>
+  </div>
+ </section>
+ <div class="versus" aria-hidden="true">
+  <svg viewBox="0 0 180 180"><path id="burst" d="M11 59 49 61 44 26 70 46 84 4 98 42 130 18 124 54 170 41 140 77 178 89 139 100 159 136 121 126 119 166 98 141 76 176 70 137 33 160 43 122 4 128 32 98 2 89 36 81Z" fill="#fff" stroke="#090909" stroke-width="5" stroke-linejoin="round"/><use href="#burst" transform="translate(90,90) scale(.85) translate(-90,-90)" stroke="black" style="filter:invert(1)"/></svg>
+  <div>VS</div>
+ </div>
+ <footer>
+  <button type="button" id="countries"><svg class="icon"><use href="#trophy"/></svg>Top countries<svg class="icon small"><use href="#diagonal"/></svg></button>
+  <button type="button" id="help"><svg class="icon"><use href="#info"/></svg>How to play</button>
+ </footer>
+ <div id="flash" role="status" aria-live="polite" hidden></div>
+ <div id="confetti" aria-hidden="true"></div>
+ <noscript>Please turn on JavaScript to vote.</noscript>
+</main>
+<dialog aria-labelledby="modal-title">
+ <button class="round dismiss" aria-label="Close dialog"><svg class="icon"><use href="#close"/></svg></button>
+ <h2 id="modal-title"></h2>
+ <div id="content"></div>
+</dialog>
+</body>
+</html>

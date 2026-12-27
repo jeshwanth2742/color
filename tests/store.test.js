@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {PGlite} from '@electric-sql/pglite';
+import {store} from '../lib/store.js';
+test('A ballot is permanent, totals and country rankings stay consistent, and the last vote ends the game',async t=>{
+ const db=new PGlite();
+ t.after(()=>db.close());
+ const game=store(db);
+ assert.equal((await game.get('a')).black,0);
+ assert.equal(await game.cast('a','black','IN'),true);
+ assert.equal(await game.cast('a','white','US'),false);
+ assert.equal((await game.get('a')).mine,'black');
+ for(const [id,country] of ['US','IN','BR','ES'].entries())await game.cast(String(id),'white',country);
+ const score=await game.get('b');
+ assert.deepEqual([score.black,score.white,score.mine],[1,4,null]);
+ assert.deepEqual(score.countries,[{code:'IN',votes:2},{code:'BR',votes:1},{code:'ES',votes:1}]);
+ await db.query('UPDATE cv_score SET black=500000, white=499999');
+ const attempts=await Promise.all([game.cast('last','white',null),game.cast('late','black','US')]);
+ assert.equal(attempts.filter(Boolean).length,1);
+ const result=await game.get('a');
+ assert.equal(result.black+result.white,1000000);
+ assert.equal(await game.cast('after','black','US'),false);
+});
